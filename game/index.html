@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starlight Drift — a space exploration game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div id="hud">
+    <div id="topbar">
+      <span class="brand">STARLIGHT DRIFT</span>
+      <span class="stat">HULL <b id="hull">100</b></span>
+      <span class="stat">FUEL <b id="fuel">100</b></span>
+      <span class="stat">CREDITS <b id="credits">0</b></span>
+      <span class="stat">SCORE <b id="score">0</b></span>
+      <span class="stat">DISCOVERED <b id="found">0/12</b></span>
+      <span class="stat" id="systemName">AURORA REACH</span>
+    </div>
+    <div id="objective">Survey every planet — fly close and press <b>E</b> to scan. Dock at a station to refuel &amp; repair.</div>
+    <canvas id="minimap" width="220" height="140"></canvas>
+    <div id="log"></div>
+    <div id="hint"></div>
+  </div>
+  <div id="title" class="overlay">
+    <h1>STARLIGHT DRIFT</h1>
+    <p class="tag">Three star systems. Twelve worlds. One small ship and a very big sky.</p>
+    <div class="how">
+      <p><b>Goal:</b> scan all 12 planets. Fly within range and press <b>E</b> — or click a planet to auto-fly and scan it. Collect drifting resource crystals for credits. Dock at a station (the ringed platform) to refuel and repair. Warp gates carry you between systems.</p>
+      <p><b>Fly:</b> <b>W / ↑</b> thrust &nbsp; <b>A D / ← →</b> turn &nbsp; <b>S / Space</b> brake &nbsp; <b>Mouse click</b> set course &nbsp; <b>Click a planet</b> target &amp; scan it</p>
+      <p><b>Scan:</b> <b>E</b> &nbsp; <b>Pause:</b> <b>P</b> &nbsp; <b>Help:</b> <b>H</b> &nbsp; <b>Sound:</b> <b>M</b> &nbsp; <b>Restart:</b> <b>R</b></p>
+      <p class="warn">Watch out for asteroids — they hurt. Running out of fuel leaves you drifting; a station is never far.</p>
+    </div>
+    <button id="startBtn">LAUNCH &nbsp;▶</button>
+    <p class="fine">Original game, art and sounds by the Starlight Drift build. Plays fully offline — no network, no downloads.</p>
+  </div>
+  <div id="end" class="overlay hidden">
+    <h1 id="endTitle">SURVEY COMPLETE</h1>
+    <p id="endText"></p>
+    <button id="againBtn">FLY AGAIN &nbsp;↻</button>
+  </div>
+  <div id="help" class="overlay hidden">
+    <h1>HOW TO FLY</h1>
+    <div class="how">
+      <p><b>W / ↑</b> thrust — <b>A D / ← →</b> turn — <b>S / Space</b> brake</p>
+      <p><b>Mouse click</b> anywhere: autopilot flies there. <b>Click a planet</b>: autopilot flies to it and scans it when close.</p>
+      <p><b>E</b> scan the nearest planet in range. <b>P</b> pause. <b>M</b> mute. <b>R</b> restart.</p>
+      <p>Planets glow when they are unscanned. Resource crystals drift in open space — fly through them. Stations refuel and repair you for free, slowly. Warp gates (the big rings between systems) jump you to the next system.</p>
+      <p>Score: planet +150, wonder world +300, resource +10, first visit to a system +100.</p>
+    </div>
+    <button id="closeHelp">BACK TO THE SHIP</button>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
